@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+<p align="center"><img src="public/logo.png" width="120" alt="Logo SIMBA"></p>
 
-## Getting Started
+# SIMBA
 
-First, run the development server:
+Aplikasi **monitoring stok dan kasir (POS) untuk UMKM**. Pemilik toko memantau stok dan penjualan, staf melayani pembeli di mode Kasir, dan stok ikut berubah otomatis setiap ada transaksi. Bisa dibuka di browser dan dipasang di Android.
+
+🌐 **Coba:** https://simbaapp.my.id
+
+## Fitur
+
+**Mode Monitoring (pemilik)**
+- Dashboard: omzet, jumlah transaksi, total produk, stok menipis, grafik 7 hari, produk terlaris.
+- Produk dan kategori (tambah, ubah, hapus), riwayat stok masuk dan keluar.
+- Scan barcode lewat kamera untuk cek dan update stok cepat.
+- Riwayat transaksi, laporan, dan ekspor ke Excel.
+- Kelola staf (Owner dan Staff), termasuk email dan waktu login terakhir.
+- QRIS dinamis untuk pembayaran.
+
+**Mode Kasir**
+- Daftar produk dengan pencarian dan filter kategori, scan barcode langsung ke keranjang.
+- Checkout dengan hitung kembalian otomatis, riwayat transaksi hari ini.
+
+**Lainnya**
+- Login email atau Google, reset sandi.
+- Mode gelap.
+- Halaman bantuan, serta kritik dan saran yang diteruskan ke Discord.
+
+## Cara kerjanya
+- Stok disimpan di Supabase (PostgreSQL). Setiap perubahan di `stock_movements` memperbarui stok produk lewat trigger database.
+- Checkout memanggil fungsi `checkout_transaction()`, jadi transaksi dan pengurangan stok terjadi dalam satu langkah atomik.
+- Hak akses Owner dan Staff dijaga dengan Row Level Security.
+- Versi Android memakai Capacitor dan membuka versi web SIMBA.
+
+## Teknologi
+Next.js, React, Supabase (Auth, PostgreSQL, Storage), Capacitor (Android), html5-qrcode / Barcode Detector, ExcelJS, jsPDF.
+
+## Menjalankan di laptop
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buat file `.env.local`:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Variabel | Isi |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | URL project Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Anon key Supabase |
+| `SUPABASE_SERVICE_ROLE_KEY` | Service role key (hanya di server, jangan dibagikan) |
+| `NEXT_PUBLIC_SITE_URL` | Alamat situs, untuk tautan email |
+| `DISCORD_FEEDBACK_WEBHOOK_URL` | Opsional: webhook untuk kritik dan saran |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Progres dan catatan pengembangan ada di [STATUS.md](STATUS.md).
